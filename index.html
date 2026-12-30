@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#11152d">
+<title>KDTECH — Workspace intelligent</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#" aria-label="KDTECH accueil"><span class="brand-mark">K</span><span>KDTECH<small>SMART WORKSPACE</small></span></a>
+    <div class="workspace-label" data-i18n="workspace">ESPACE DE TRAVAIL</div>
+    <nav id="nav">
+      <button class="nav-item active" data-page="home"><span>⌂</span><b data-i18n="nav_home">Accueil</b></button>
+      <button class="nav-item" data-page="assistant"><span>✦</span><b data-i18n="nav_ai">Assistant IA</b></button>
+      <button class="nav-item" data-page="scan"><span>▧</span><b data-i18n="nav_scan">Scanner</b></button>
+      <button class="nav-item" data-page="design"><span>▦</span><b data-i18n="nav_design">Studio graphique</b></button>
+      <button class="nav-item" data-page="office"><span>▤</span><b data-i18n="nav_office">Bureau intelligent</b></button>
+      <button class="nav-item" data-page="projects"><span>▣</span><b data-i18n="nav_projects">Mes projets</b></button>
+      <button class="nav-item" data-page="plans"><span>◇</span><b data-i18n="nav_plans">Abonnements</b></button>
+    </nav>
+    <div class="sidebar-bottom"><div class="profile"><div class="avatar">K</div><div><strong>KDTECH Demo</strong><small data-i18n="demo_account">Compte de démonstration</small></div></div><span class="version">V1.0 · PREVIEW</span></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button><div class="crumb" data-i18n="breadcrumb">Espace de travail / Accueil</div><div class="top-actions"><span class="status"><i></i><span data-i18n="preview">Aperçu V1</span></span><button id="langBtn" class="lang-btn">EN</button><button class="help-btn" id="helpBtn">? <span data-i18n="help">Aide</span></button></div></header>
+    <section class="content">
+      <div class="page active" id="page-home">
+        <div class="welcome"><div><div class="eyebrow" data-i18n="welcome_tag">VOTRE ESPACE INTELLIGENT</div><h1 data-i18n="welcome_title">Bienvenue dans KDTECH.</h1><p data-i18n="welcome_desc">Un seul espace pour écrire, organiser, numériser et créer.</p></div><div class="welcome-orb">✦</div></div>
+        <div class="section-head"><div><h2 data-i18n="quick_title">Que souhaitez-vous faire ?</h2><p data-i18n="quick_desc">Choisissez un outil pour commencer.</p></div></div>
+        <div class="tool-grid">
+          <button class="tool-card purple" data-go="assistant"><span class="tool-icon">✦</span><strong data-i18n="tool_ai">Parler à l'IA</strong><small data-i18n="tool_ai_desc">Rédiger, corriger et trouver des idées</small><em>↗</em></button>
+          <button class="tool-card blue" data-go="scan"><span class="tool-icon">▧</span><strong data-i18n="tool_scan">Scanner un document</strong><small data-i18n="tool_scan_desc">Préparer une photo pour la lecture de texte</small><em>↗</em></button>
+          <button class="tool-card pink" data-go="design"><span class="tool-icon">▦</span><strong data-i18n="tool_design">Créer un visuel</strong><small data-i18n="tool_design_desc">Préparer un brief pour flyer ou affiche</small><em>↗</em></button>
+          <button class="tool-card teal" data-go="office"><span class="tool-icon">▤</span><strong data-i18n="tool_office">Créer un document</strong><small data-i18n="tool_office_desc">Lettre, CV, devis ou facture</small><em>↗</em></button>
+        </div>
+        <div class="lower-grid"><div class="panel"><div class="panel-head"><div><h3 data-i18n="recent">Projets récents</h3><p data-i18n="recent_desc">Vos travaux enregistrés sur cet appareil.</p></div><button class="text-btn" data-go="projects" data-i18n="see_all">Tout voir →</button></div><div id="recentList" class="recent-list"><div class="empty" data-i18n="empty_projects">Aucun projet pour le moment. Créez votre premier projet.</div></div></div><div class="panel tip"><div class="tip-icon">✧</div><h3 data-i18n="tip_title">Un espace, plusieurs possibilités</h3><p data-i18n="tip_desc">KDTECH rassemble vos outils de productivité dans une interface simple, pensée pour le téléphone et l'ordinateur.</p><span class="tip-foot">KDTECH · SMART WORKSPACE</span></div></div>
+      </div>
+      <div class="page" id="page-assistant"><div class="page-heading"><div class="eyebrow" data-i18n="ai_tag">VOTRE COPILOTE</div><h1 data-i18n="ai_title">Assistant IA</h1><p data-i18n="ai_desc">Préparez une demande et enregistrez-la dans vos projets.</p></div><div class="panel form-panel"><label data-i18n="your_request">Votre demande</label><textarea id="aiPrompt" rows="5" data-placeholder="ai_placeholder" placeholder="Ex. : Aide-moi à rédiger une lettre de motivation..."></textarea><div class="form-row"><span class="hint" data-i18n="demo_note">Mode aperçu : aucune IA n'est connectée pour le moment.</span><button class="primary" id="saveAi" data-i18n="save_request">Enregistrer la demande</button></div><div id="aiResult" class="result-box hidden"></div></div></div>
+      <div class="page" id="page-scan"><div class="page-heading"><div class="eyebrow" data-i18n="scan_tag">NUMÉRISATION</div><h1 data-i18n="scan_title">Scanner un document</h1><p data-i18n="scan_desc">Sélectionnez une photo ou un document pour préparer une future extraction OCR.</p></div><div class="panel form-panel"><label data-i18n="choose_file">Choisir un fichier</label><input type="file" id="scanFile" accept="image/*,.pdf"><div id="fileInfo" class="file-info" data-i18n="no_file">Aucun fichier sélectionné.</div><div class="notice" data-i18n="ocr_notice">La reconnaissance automatique du texte (OCR) sera activée après connexion du moteur de traitement.</div></div></div>
+      <div class="page" id="page-design"><div class="page-heading"><div class="eyebrow" data-i18n="creative_tag">CRÉATION</div><h1 data-i18n="design_title">Studio graphique</h1><p data-i18n="design_desc">Décrivez le visuel que vous souhaitez préparer.</p></div><div class="panel form-panel"><label data-i18n="design_type">Type de création</label><select id="designType"><option value="Flyer">Flyer</option><option value="Affiche">Affiche</option><option value="Carte de visite">Carte de visite</option><option value="Publication réseaux sociaux">Publication réseaux sociaux</option><option value="Invitation">Invitation</option></select><label data-i18n="design_brief">Description du projet</label><textarea id="designBrief" rows="4" data-placeholder="design_placeholder" placeholder="Décrivez le thème, les couleurs, le texte et le public visé..."></textarea><div class="form-row"><span class="hint" data-i18n="design_note">Le moteur de création graphique n'est pas encore connecté.</span><button class="primary" id="saveDesign" data-i18n="save_brief">Enregistrer le brief</button></div></div></div>
+      <div class="page" id="page-office"><div class="page-heading"><div class="eyebrow" data-i18n="office_tag">PRODUCTIVITÉ</div><h1 data-i18n="office_title">Bureau intelligent</h1><p data-i18n="office_desc">Préparez un document professionnel.</p></div><div class="panel form-panel"><label data-i18n="document_type">Type de document</label><select id="docType"><option>Lettre professionnelle</option><option>CV</option><option>Facture</option><option>Devis</option><option>Rapport</option><option>Compte rendu</option></select><label data-i18n="doc_subject">Sujet et informations utiles</label><textarea id="docBrief" rows="4" data-placeholder="doc_placeholder" placeholder="Ajoutez le destinataire, le contexte et les informations nécessaires..."></textarea><div class="form-row"><span class="hint" data-i18n="office_note">Le document final sera généré après connexion du moteur IA.</span><button class="primary" id="saveDoc" data-i18n="save_doc">Enregistrer le brouillon</button></div></div></div>
+      <div class="page" id="page-projects"><div class="page-heading"><div class="eyebrow" data-i18n="library_tag">VOTRE BIBLIOTHÈQUE</div><h1 data-i18n="projects_title">Mes projets</h1><p data-i18n="projects_desc">Retrouvez les briefs et demandes enregistrés sur cet appareil.</p></div><div class="panel"><div id="allProjects" class="project-list"></div></div></div>
+      <div class="page" id="page-plans"><div class="page-heading"><div class="eyebrow" data-i18n="plans_tag">OFFRES</div><h1 data-i18n="plans_title">Abonnements KDTECH</h1><p data-i18n="plans_desc">Tarifs indicatifs de démonstration, non disponibles à l'achat.</p></div><div class="plan-grid"><div class="plan panel"><span class="plan-name">STARTER</span><h2>0 <small>FCFA</small></h2><p data-i18n="starter_desc">Découvrir l'espace et tester les outils de démonstration.</p><span class="plan-state" data-i18n="demo_plan">Aperçu</span></div><div class="plan panel featured"><span class="plan-name">PLUS</span><h2>À définir</h2><p data-i18n="plus_desc">Fonctions avancées, stockage et utilisation IA selon les coûts réels.</p><span class="plan-state" data-i18n="coming_soon">Bientôt disponible</span></div><div class="plan panel"><span class="plan-name">PRO</span><h2>À définir</h2><p data-i18n="pro_desc">Outils professionnels et espace de travail étendu.</p><span class="plan-state" data-i18n="coming_soon">Bientôt disponible</span></div></div><div class="notice" data-i18n="payment_notice">Aucun paiement n'est activé. Ne communiquez pas d'informations de paiement dans cette version.</div></div>
+      <footer>© 2026 KDTECH <span data-i18n="footer">— Votre espace de travail intelligent.</span></footer>
+    </section>
+  </main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body></html>
